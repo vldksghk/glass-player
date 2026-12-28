@@ -1,6 +1,6 @@
 // 유리 물결 플레이어 — 새 버전을 올리면 다음에 열 때 자동으로 바뀝니다.
-const CACHE='glass-player-v3';
-const CORE=['./','index.html','manifest.json','rain.wav','icon-180.png','icon-192.png','icon-512.png'];
+const CACHE='glass-player-v4';
+const CORE=['./','index.html','manifest.json','rain-calm.mp3','rain-light.mp3','rain-mid.mp3','rain-heavy.mp3','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
